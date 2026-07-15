@@ -109,6 +109,17 @@
     return button;
   }
 
+  function syncToolbarHeight(preElement, toolbar) {
+    const height = toolbar.getBoundingClientRect().height;
+
+    if (height > 0) {
+      preElement.style.setProperty(
+        "--blog-code-toolbar-height",
+        `${Math.ceil(height)}px`
+      );
+    }
+  }
+
   function enhanceCodeBlock(preElement) {
     if (
       preElement.dataset.blogCodeEnhanced === "true" ||
@@ -129,6 +140,20 @@
     preElement.prepend(toolbar);
     preElement.classList.add("is-enhanced");
     preElement.dataset.blogCodeEnhanced = "true";
+
+    syncToolbarHeight(preElement, toolbar);
+
+    /*
+     * Long language labels or browser text zoom can wrap the toolbar
+     * onto two lines after the initial measurement, so keep watching it.
+     */
+    if (typeof ResizeObserver === "function") {
+      const resizeObserver = new ResizeObserver(() =>
+        syncToolbarHeight(preElement, toolbar)
+      );
+
+      resizeObserver.observe(toolbar);
+    }
   }
 
   function initializeCodeBlocks(root = document) {

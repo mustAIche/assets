@@ -14,7 +14,7 @@ Shared CSS and JavaScript assets for the Mustaiche Blogger site.
 ## Repository structure
 
 ```text
-assetss/
+assets/
 ├── css/
 │   ├── article.css
 │   └── code-block.css
@@ -34,12 +34,12 @@ Add the following immediately before `</head>` in the Blogger theme:
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/mustaiche/assetss@v1.0.0/css/article.css"
+  href="https://cdn.jsdelivr.net/gh/mustaiche/assets@v1.0.1/css/article.css"
 />
 
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/mustaiche/assetss@v1.0.0/css/code-block.css"
+  href="https://cdn.jsdelivr.net/gh/mustaiche/assets@v1.0.1/css/code-block.css"
 />
 ```
 
@@ -48,9 +48,13 @@ Add the following immediately before `</body>`:
 ```html
 <script
   defer="defer"
-  src="https://cdn.jsdelivr.net/gh/mustaiche/assetss@v1.0.0/js/code-block.js">
+  src="https://cdn.jsdelivr.net/gh/mustaiche/assets@v1.0.1/js/code-block.js">
 </script>
 ```
+
+> **주의 (Compose 모드):** HTML을 붙여넣은 뒤 Blogger 에디터를 "작성"(Compose) 모드로 전환해서 저장하지 마세요. Blogger의 WYSIWYG 에디터가 `class`/`tabindex` 속성을 지우거나 줄바꿈을 `<br>`로 바꿔서 코드 블록 레이아웃이 깨질 수 있습니다. 항상 "HTML 보기"에서만 편집하세요.
+>
+> **주의 (AMP):** 블로그가 blogspot AMP 뷰를 제공하는 경우, AMP는 외부 `<script>`와 일반 `<link rel="stylesheet">`를 허용하지 않으므로 복사 버튼 기능이 AMP 페이지에서는 동작하지 않습니다.
 
 ## Code block usage
 
@@ -101,10 +105,10 @@ Update the CDN version in the Blogger theme after testing.
 During development only:
 
 ```text
-https://cdn.jsdelivr.net/gh/mustaiche/assetss@main/
+https://cdn.jsdelivr.net/gh/mustaiche/assets@main/
 ```
 
-Use version tags such as `v1.0.0` in production.
+Use version tags such as `v1.0.1` in production. If an update doesn't show up after pushing a tag, jsdelivr may still be serving a cached response — force a refresh at https://www.jsdelivr.com/tools/purge.
 
 ## License
 

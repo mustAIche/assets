@@ -53,6 +53,7 @@
   font-size: 14px;
   line-height: 1.6;
 
+  -moz-tab-size: 2;
   tab-size: 2;
   white-space: pre;
   word-break: normal;
@@ -91,7 +92,12 @@
  */
 .post-body pre.blog-code.is-enhanced,
 .entry-content pre.blog-code.is-enhanced {
-  padding-top: 58px;
+  /*
+   * Set by code-block.js from the toolbar's measured height so long
+   * language labels or browser text zoom that wrap the toolbar to two
+   * lines don't overlap the code content.
+   */
+  padding-top: calc(var(--blog-code-toolbar-height, 40px) + 18px);
 }
 
 .blog-code__toolbar {
@@ -198,8 +204,8 @@
 }
 
 /* Keyboard focus */
-.post-body pre.blog-code:focus,
-.entry-content pre.blog-code:focus {
+.post-body pre.blog-code:focus-visible,
+.entry-content pre.blog-code:focus-visible {
   outline: 2px solid #60a5fa;
   outline-offset: 3px;
 }
@@ -215,11 +221,6 @@
 
     font-size: 13px;
     line-height: 1.6;
-  }
-
-  .post-body pre.blog-code.is-enhanced,
-  .entry-content pre.blog-code.is-enhanced {
-    padding-top: 54px;
   }
 
   .blog-code__toolbar {

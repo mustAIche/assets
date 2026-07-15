@@ -1,0 +1,239 @@
+/*
+ * mustaiche/blogger-assets
+ * Code block and terminal styles for Blogger
+ */
+
+:root {
+  --blog-code-background: #1e293b;
+  --blog-code-toolbar-background: #172033;
+  --blog-code-border: #334155;
+  --blog-code-text: #e2e8f0;
+  --blog-code-muted: #94a3b8;
+  --blog-code-prompt: #4ade80;
+  --blog-code-command: #93c5fd;
+  --blog-code-warning: #fbbf24;
+  --blog-code-error: #f87171;
+}
+
+/*
+ * Standard code block.
+ *
+ * Usage:
+ * <pre class="blog-code"><code>...</code></pre>
+ */
+.post-body pre.blog-code,
+.entry-content pre.blog-code {
+  position: relative;
+  box-sizing: border-box;
+
+  display: block;
+
+  max-width: 100%;
+  margin: 1.5rem 0;
+  padding: 20px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  border: 1px solid var(--blog-code-border);
+  border-radius: 12px;
+
+  background: var(--blog-code-background);
+  color: var(--blog-code-text);
+
+  box-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    Menlo,
+    monospace;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  tab-size: 2;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+/*
+ * Reset Blogger theme styles inherited by <code>.
+ */
+.post-body pre.blog-code > code,
+.entry-content pre.blog-code > code {
+  display: block;
+
+  min-width: max-content;
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  color: inherit;
+
+  font: inherit;
+  line-height: inherit;
+
+  white-space: inherit;
+  word-break: inherit;
+  overflow-wrap: inherit;
+}
+
+/*
+ * Toolbar is inserted automatically by code-block.js.
+ */
+.post-body pre.blog-code.is-enhanced,
+.entry-content pre.blog-code.is-enhanced {
+  padding-top: 58px;
+}
+
+.blog-code__toolbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 40px;
+  padding: 0 10px;
+
+  border-bottom: 1px solid var(--blog-code-border);
+  border-radius: 11px 11px 0 0;
+
+  background: var(--blog-code-toolbar-background);
+}
+
+.blog-code__language {
+  color: var(--blog-code-muted);
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.blog-code__copy {
+  padding: 5px 9px;
+
+  border: 1px solid #475569;
+  border-radius: 6px;
+
+  background: #25334a;
+  color: #e2e8f0;
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-size: 12px;
+  line-height: 1.2;
+
+  cursor: pointer;
+}
+
+.blog-code__copy:hover {
+  background: #334155;
+}
+
+.blog-code__copy:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.blog-code__copy.is-copied {
+  border-color: #16a34a;
+  color: #86efac;
+}
+
+/* Manual text colors inside a code block */
+.blog-code-prompt {
+  color: var(--blog-code-prompt);
+}
+
+.blog-code-command {
+  color: var(--blog-code-command);
+}
+
+.blog-code-muted {
+  color: var(--blog-code-muted);
+}
+
+.blog-code-warning {
+  color: var(--blog-code-warning);
+}
+
+.blog-code-error {
+  color: var(--blog-code-error);
+}
+
+/*
+ * Blocks without a toolbar.
+ *
+ * Usage:
+ * <pre class="blog-code no-toolbar"><code>...</code></pre>
+ */
+.post-body pre.blog-code.no-toolbar,
+.entry-content pre.blog-code.no-toolbar {
+  padding-top: 20px;
+}
+
+/* Keyboard focus */
+.post-body pre.blog-code:focus,
+.entry-content pre.blog-code:focus {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+@media screen and (max-width: 640px) {
+  .post-body pre.blog-code,
+  .entry-content pre.blog-code {
+    padding-right: 16px;
+    padding-left: 16px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .post-body pre.blog-code.is-enhanced,
+  .entry-content pre.blog-code.is-enhanced {
+    padding-top: 54px;
+  }
+
+  .blog-code__toolbar {
+    border-radius: 9px 9px 0 0;
+  }
+}
+
+/*
+ * Optional dark-mode adjustment.
+ * The code block is already dark, so only the shadow changes.
+ */
+@media (prefers-color-scheme: dark) {
+  .post-body pre.blog-code,
+  .entry-content pre.blog-code {
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+  }
+}

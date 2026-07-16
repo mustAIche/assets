@@ -1,5 +1,5 @@
 /*
- * mustaiche/blogger-assets
+ * mustaiche/assets
  * Code block enhancements for Blogger
  */
 
@@ -162,8 +162,35 @@
       .forEach(enhanceCodeBlock);
   }
 
+  function initializeRelatedReadingLinks() {
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest(".related-reading > a");
+
+      if (!link) {
+        return;
+      }
+
+      const relatedBox = link.closest(".related-reading");
+
+      if (!relatedBox || !relatedBox.id) {
+        return;
+      }
+
+      const currentUrl = new URL(window.location.href);
+
+      currentUrl.hash = relatedBox.id;
+
+      window.history.replaceState(
+        window.history.state,
+        "",
+        currentUrl.href
+      );
+    });
+  }  
+
   function initialize() {
     initializeCodeBlocks();
+    initializeRelatedReadingLinks();
 
     /*
      * Some Blogger widgets may inject content after DOMContentLoaded.
